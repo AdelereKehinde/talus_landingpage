@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="Talus & Arch provides architectural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments.">
+  <meta property="og:title" content="Talus & Arch | Architectural Stone Sourcing & Procurement">
+  <meta property="og:description" content="Premium natural stone procurement and project coordination for commercial and architectural developments.">
+  <meta property="og:type" content="website">
+  <title>Talus & Arch | Architectural Stone Sourcing & Procurement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1c201c;--ink2:#272c26;--paper:#f3f1eb;--white:#fbfaf7;--muted:#777b72;--line:#dcd9d0;--gold:#b39a70;--gold2:#d4c2a1;--green:#66715f;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit;text-decoration:none}img{display:block;width:100%;object-fit:cover}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.035em}.section{padding:108px 0}.section-head{max-width:700px;margin-bottom:48px}.section-head h2{font:400 clamp(36px,5vw,58px)/1.1 var(--serif);letter-spacing:-.04em;margin:13px 0 18px}.section-head p{color:var(--muted);max-width:620px;margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 21px;border:1px solid transparent;background:var(--gold);color:#171916;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;transition:.25s;cursor:pointer}.btn:hover{background:#c8b28e;transform:translateY(-2px)}.btn-outline{border-color:rgba(255,255,255,.35);background:transparent;color:#fff}.btn-outline:hover{background:#fff;color:var(--ink)}.arrow{font-size:16px;line-height:1}
+    header{position:absolute;z-index:20;top:0;left:0;width:100%;color:#fff;border-bottom:1px solid rgba(255,255,255,.16)}.nav{height:86px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:500 17px var(--serif);transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}.brand-name{font:500 18px var(--serif);letter-spacing:.08em}.brand-sub{display:block;font:600 8px var(--sans);letter-spacing:.26em;color:#c8c4b9;margin-top:1px}.navlinks{display:flex;align-items:center;gap:30px}.navlinks a{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#e5e3dc}.navlinks a:hover{color:var(--gold2)}.nav-cta{border:1px solid rgba(255,255,255,.5);padding:12px 16px}.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+    .hero{min-height:730px;background:linear-gradient(90deg,rgba(17,20,17,.88) 0%,rgba(17,20,17,.67) 46%,rgba(17,20,17,.16) 100%),url('https://images.openai.com/static-rsc-4/G1LFKiR-72rnoObzrvA46Vu_yHhjvu6pcDMzk4H0OoVnhdeA4f0kMaj0ek5XXWrfP8d_1ET2EK_BqrAY908tIbmzMtPdM5plqRNhjiRCVYsMW4AjqH_JQu1z4beYLsqWGW1sG1jy1VuVYtMpVyxMMJtoG-B73oLjq8HRZC3OQxc?purpose=inline') center/cover;display:flex;align-items:center;color:white;padding:150px 0 90px;position:relative}.hero:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:rgba(255,255,255,.25)}.hero-content{max-width:760px}.hero .eyebrow{color:var(--gold2)}.hero h1{font:400 clamp(52px,7vw,86px)/1.04 var(--serif);letter-spacing:-.045em;margin:20px 0 24px}.hero h1 em{color:var(--gold2);font-style:normal}.hero-copy{max-width:610px;color:#deded7;font-size:15px;line-height:1.9}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.hero-meta{display:flex;gap:38px;flex-wrap:wrap;margin-top:70px;padding-top:25px;border-top:1px solid rgba(255,255,255,.23);max-width:700px}.meta-item strong{display:block;font:400 25px var(--serif);color:var(--gold2)}.meta-item span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#d0d0c8}
+    .intro{background:var(--white);padding:88px 0}.intro-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:90px;align-items:start}.intro h2{font:400 clamp(34px,4vw,48px)/1.14 var(--serif);margin:12px 0}.intro-copy{color:#656960;font-size:14px;line-height:1.95;padding-top:10px}.intro-copy strong{color:var(--ink);font-weight:600}
+    .capabilities{background:var(--paper)}.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.cap-card{background:var(--paper);padding:32px 29px;min-height:245px}.cap-num{font:400 27px var(--serif);color:var(--gold)}.cap-card h3{font:500 22px var(--serif);margin:17px 0 10px}.cap-card p{font-size:12px;color:var(--muted);line-height:1.85;margin:0}
+    .materials{background:var(--ink);color:white}.materials .section-head p{color:#b7b9b0}.material-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.material-card{position:relative;min-height:370px;overflow:hidden;background:#343a32}.material-card img{position:absolute;inset:0;height:100%;transition:transform .7s}.material-card:hover img{transform:scale(1.04)}.material-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,18,15,.9),transparent 75%)}.material-info{position:absolute;z-index:1;left:30px;right:30px;bottom:27px}.material-info small{color:var(--gold2);font-size:9px;letter-spacing:.18em;text-transform:uppercase}.material-info h3{font:400 29px var(--serif);margin:7px 0}.material-info p{font-size:12px;color:#d1d2ca;margin:0;max-width:470px}.material-note{font-size:11px;color:#aeb2a8;margin-top:24px}
+    .process{background:var(--white)}.process-list{border-top:1px solid var(--line)}.process-row{display:grid;grid-template-columns:80px 1fr 1.2fr;gap:25px;padding:27px 0;border-bottom:1px solid var(--line);align-items:start}.process-number{font:400 30px var(--serif);color:var(--gold)}.process-row h3{font:500 21px var(--serif);margin:0}.process-row p{font-size:12px;color:var(--muted);margin:0;max-width:560px}
+    .concepts{background:#e9e6de}.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.concept-card{background:var(--white)}.concept-image{height:250px;position:relative;overflow:hidden}.concept-image img{height:100%;transition:.6s}.concept-card:hover img{transform:scale(1.04)}.concept-label{position:absolute;top:14px;left:14px;background:rgba(27,31,26,.88);color:white;padding:7px 10px;font-size:8px;letter-spacing:.14em;text-transform:uppercase}.concept-body{padding:22px}.concept-body small{font-size:9px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}.concept-body h3{font:500 22px var(--serif);margin:7px 0}.concept-body p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}.concept-disclaimer{margin-top:25px;font-size:11px;color:#696d63;max-width:850px}
+    .scenario{background:var(--ink2);color:white;padding:75px 0}.scenario-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}.scenario h2{font:400 clamp(34px,4vw,48px)/1.12 var(--serif);margin:12px 0}.scenario p{font-size:12px;color:#c3c6bd;max-width:550px}.scenario-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.scenario-stat{border:1px solid rgba(255,255,255,.2);padding:25px}.scenario-stat strong{display:block;font:400 35px var(--serif);color:var(--gold2)}.scenario-stat span{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#c5c7be}.scenario-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:7px 10px;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .qualification{background:var(--paper)}.qual-box{background:var(--white);border:1px solid var(--line);padding:48px;display:grid;grid-template-columns:150px 1fr;gap:35px;align-items:center}.qual-number{font:400 53px var(--serif);color:var(--gold);line-height:1}.qual-number span{display:block;font:600 9px var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-top:9px}.qual-box h3{font:400 29px var(--serif);margin:0 0 10px}.qual-box p{font-size:12px;color:var(--muted);margin:0;max-width:700px}
+    .installation{background:#e9e6de;padding:65px 0}.install-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:70px}.install-grid h2{font:400 38px/1.15 var(--serif);margin:12px 0}.install-copy{font-size:12px;color:#62675e}.install-copy strong{color:var(--ink)}
+    .inquiry{background:var(--white)}.inquiry-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:75px;align-items:start}.inquiry-aside h2{font:400 43px/1.1 var(--serif);margin:12px 0}.inquiry-aside p{font-size:12px;color:var(--muted)}.aside-note{border-left:2px solid var(--gold);padding:12px 0 12px 17px;margin-top:28px;font-size:11px;color:#6c7068}.form-shell{border:1px solid var(--line);padding:30px}.progress-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.progress{height:3px;background:#e7e4dc;margin-bottom:28px}.progress span{display:block;height:100%;width:16.66%;background:var(--gold);transition:.3s}.form-step{display:none}.form-step.active{display:block}.form-step h3{font:500 23px var(--serif);margin:0 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#62675e}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:12px 13px;color:var(--ink);font-size:12px;outline:none;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field textarea{min-height:90px;resize:vertical}.form-nav{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.form-nav .btn{min-width:120px}.btn-dark{background:var(--ink);color:white}.btn-light{background:transparent;border-color:var(--line);color:var(--ink)}.form-fine{font-size:10px;color:var(--muted);margin-top:18px}.form-success{display:none;padding:25px;background:#eef0e9;border:1px solid #d9dfd1;font-size:13px}.form-success strong{display:block;font:500 24px var(--serif);margin-bottom:7px}
+    footer{background:#171a17;color:white;padding:60px 0 25px}.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:45px}.footer-brand p{font-size:11px;color:#aeb2a8;max-width:360px;margin-top:20px}.footer-col h4{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold2);margin:0 0 15px}.footer-col a,.footer-col p{display:block;font-size:11px;color:#c4c7be;margin:8px 0}.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;display:flex;justify-content:space-between;gap:20px;font-size:9px;color:#93988e;letter-spacing:.08em}.disclaimer{font-size:9px;color:#969b91;max-width:650px;margin-top:10px}
+    @media(max-width:850px){.navlinks{gap:15px}.navlinks a{font-size:9px}.intro-grid,.scenario-grid,.install-grid,.inquiry-grid{grid-template-columns:1fr;gap:35px}.cap-grid{grid-template-columns:1fr 1fr}.concept-grid{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+    @media(max-width:620px){.wrap{width:min(100% - 36px,var(--max))}.section{padding:75px 0}.nav{height:72px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:72px;left:0;width:100%;background:#1c201c;padding:22px 25px 28px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navlinks a{font-size:11px}.nav-cta{width:100%}.hero{min-height:760px;background-position:58% center}.hero h1{font-size:54px}.hero-copy{font-size:13px}.hero-meta{gap:22px;margin-top:50px}.meta-item strong{font-size:22px}.intro-grid{gap:15px}.cap-grid,.material-grid,.concept-grid{grid-template-columns:1fr}.cap-card{min-height:0}.material-card{min-height:320px}.process-row{grid-template-columns:48px 1fr;gap:10px}.process-row p{grid-column:2}.concept-image{height:230px}.scenario-grid{gap:25px}.scenario-stat{padding:17px}.scenario-stat strong{font-size:29px}.qual-box{grid-template-columns:1fr;padding:28px;gap:20px}.qual-number{font-size:45px}.install-grid{gap:15px}.form-shell{padding:20px 15px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-top{grid-template-columns:1fr;gap:28px}.footer-brand{grid-column:auto}.footer-bottom{flex-direction:column}.hero-actions .btn{width:100%}}
+  </style>
+
+  <style id="talus-dark-theme">
+    :root{
+      --ink:#111111;--ink2:#1A1A1A;--paper:#111111;--white:#1A1A1A;
+      --muted:#A0A0A0;--line:#343434;--gold:#B7A17A;--gold2:#D0BE9C;
+      --green:#66715f;--serif:"Playfair Display",Georgia,serif;
+      --sans:"Inter","Montserrat",Arial,sans-serif;--max:1180px
+    }
+    body{background:#111;color:#fff}
+    header{background:rgba(17,17,17,.76);backdrop-filter:blur(12px)}
+    .hero{background-color:#111}
+    .intro,.capabilities,.process,.inquiry,.qualification{background:#111;color:#fff}
+    .materials,footer{background:#1A1A1A;color:#fff}
+    .concepts,.installation{background:#151515;color:#fff}
+    .intro-copy,.cap-card p,.section-head p,.process-row p,.concept-body p,
+    .concept-disclaimer,.install-copy,.inquiry-aside p,.aside-note,
+    .qual-box p,.form-fine{color:#A0A0A0}
+    .cap-grid{background:#343434;border-color:#343434}
+    .cap-card{background:#1A1A1A}
+    .material-card{background:#252525}
+    .concept-card,.qual-box,.form-shell{background:#1A1A1A;border-color:#343434}
+    .installation{background:#151515}
+    .field input,.field select,.field textarea{background:#111;color:#fff;border-color:#414141}
+    .field input::placeholder,.field textarea::placeholder{color:#777}
+    .field label{color:#c7c7c7}
+    .progress{background:#343434}
+    .form-success{background:#20231e;border-color:#59634f;color:#fff}
+    .btn-light{border-color:#555;color:#fff}
+    .btn-dark{background:#B7A17A;color:#111}
+    .btn{background:#B7A17A;color:#111}
+    .btn:hover{background:#d0be9c}
+    .btn-outline{color:#fff;border-color:rgba(255,255,255,.45);background:transparent}
+    .btn-outline:hover{background:#fff;color:#111}
+    .concept-label{background:rgba(17,17,17,.92);border:1px solid #B7A17A;color:#fff}
+    .qual-box{border:1px solid #343434}
+    .qual-box-copy{grid-template-columns:1fr;max-width:900px}
+    .qual-box-copy h3{max-width:720px}
+    @media(max-width:620px){.qual-box-copy{padding:30px}}
+    .footer-bottom{border-color:#343434}
+    .disclaimer{color:#A0A0A0}
+    .hero{background-image:linear-gradient(90deg,rgba(17,17,17,.90) 0%,rgba(17,17,17,.65) 52%,rgba(17,17,17,.35) 100%),url('https://images.openai.com/static-rsc-4/G1LFKiR-72rnoObzrvA46Vu_yHhjvu6pcDMzk4H0OoVnhdeA4f0kMaj0ek5XXWrfP8d_1ET2EK_BqrAY908tIbmzMtPdM5plqRNhjiRCVYsMW4AjqH_JQu1z4beYLsqWGW1sG1jy1VuVYtMpVyxMMJtoG-B73oLjq8HRZC3OQxc?purpose=inline')}
+    @media(max-width:620px){.navlinks{background:#1A1A1A}}
+  </style>
+
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Talus and Arch home">
+      <div class="brand-mark"><span>T</span></div>
+      <div><div class="brand-name">TALUS &amp; ARCH</div><span class="brand-sub">STONE ATELIER</span></div>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#capabilities">Capabilities</a><a href="#materials">Materials</a><a href="#process">Process</a><a href="#concepts">Concepts</a><a class="nav-cta" href="#inquiry">Submit an Inquiry ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="eyebrow">TALUS &amp; ARCH — STONE ATELIER</div>
+        <h1>Architectural Stone<br><em>Sourcing &amp; Procurement</em></h1>
+        <p class="hero-copy">Talus &amp; Arch provides natural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments. From identifying suitable materials and sourcing options to coordinating fabrication arrangements and delivery logistics, we bring the moving parts of stone procurement together through one point of coordination.</p>
+        <div class="hero-actions"><a class="btn" href="#inquiry">Discuss your project <span class="arrow">↗</span></a><a class="btn btn-outline" href="#materials">Explore materials <span class="arrow">↓</span></a></div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong>Domestic &amp; international</strong><span>Sourcing options</span></div>
+          <div class="meta-item"><strong>01 point</strong><span>Of commercial coordination</span></div>
+          <div class="meta-item"><strong>Source to site</strong><span>Procurement coordination</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div><div class="eyebrow">The Talus &amp; Arch approach</div><h2>A more considered approach to <span class="serif">stone procurement.</span></h2></div>
+      <div class="intro-copy">Talus &amp; Arch identifies and evaluates domestic and international natural stone sourcing options for commercial, hospitality, architectural, and luxury residential developments. We coordinate material selection, supplier quotations, specification reviews, fabrication arrangements, and delivery planning with appropriate independent providers. <strong>Our role is to bring the moving parts of stone procurement together through one point of coordination, without representing ourselves as the owner of quarries, factories, or logistics companies.</strong></div>
+    </div>
+  </section>
+
+  <section class="section capabilities" id="capabilities">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">01 / Capabilities</div><h2>What we coordinate.</h2><p>From identifying suitable materials to aligning fabrication requirements and delivery expectations, each engagement is evaluated against the project's actual scope.</p></div>
+      <div class="cap-grid">
+        <article class="cap-card"><div class="cap-num">01</div><h3>Architectural Stone Sourcing</h3><p>Identify and evaluate suitable domestic and international stone sourcing options, suppliers, availability, and commercial considerations in line with each project’s architectural intent and requirements.</p></article>
+        <article class="cap-card"><div class="cap-num">02</div><h3>Material Selection &amp; Specifications</h3><p>Coordinate material selection, samples, finishes, dimensions, technical information, and specification reviews to help align stone choices with project requirements.</p></article>
+        <article class="cap-card"><div class="cap-num">03</div><h3>Fabrication Coordination</h3><p>Coordinate approved cutting, sizing, edge profiles, detailing, and custom fabrication requirements with suitable independent manufacturing providers.</p></article>
+        <article class="cap-card"><div class="cap-num">04</div><h3>International Logistics</h3><p>Coordinate domestic and international transportation planning, shipping arrangements, relevant documentation, and delivery scheduling with independent logistics providers.</p></article>
+        <article class="cap-card"><div class="cap-num">05</div><h3>Project &amp; Supplier Coordination</h3><p>Support clear communication between the client and relevant material suppliers, fabrication providers, and logistics partners throughout the procurement process.</p></article>
+        <article class="cap-card"><div class="cap-num">06</div><h3>Commercial Alignment</h3><p>Coordinate commercial quotations, quantities, procurement terms, specification requirements, and delivery alignment for client review and approval.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section materials" id="materials">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">02 / Material focus</div><h2>Natural stone, selected for the project.</h2><p>Material availability, fabrication capabilities, and procurement terms are evaluated individually against the project's specifications and commercial requirements.</p></div>
+      <div class="material-grid">
+        <article class="material-card"><img src="https://images.openai.com/static-rsc-4/53OS3hN7vhv3WFlYSuwDSufcihlb7s8_k0d_uTNjywa_qjyIUNDOPFVRqyIRW4brO_0nifqOrWOAJE_zdCjS4F0Cb6w37jBAZqHR6JVKQtEx2UFSvCZZh2QY9Qwv6rzJ9G4hhMdlZHNyb9GQxzQ3_amy4szpUWdT6X-6Bb74auM?purpose=inline" alt="Light natural marble surface in an architectural interior"><div class="material-info"><small>01 / Distinctive surfaces</small><h3>Marble</h3><p>Calacatta and other premium marble varieties for refined architectural and interior applications.</p></div></article>
+        <article class="material-card"><img src="https://images.openai.com/static-rsc-4/E9XETDEHw-27UWDr9Si-wgSjDQ6eN1YQCac4nRcFX9030iphQk4m8nEjhW6cgL-MEpPWql0LT0au_Z9U9L2mHtTMoS1_bhKpxPkNLxgMGh-3oHUCWKpkzpEsWeTsnKY5TFAvj3BhaJXIi18nBZv5vRGGoBv6zkg0wtKEUyDFOR0?purpose=inline" alt="Natural stone and quartzite-inspired interior finishes"><div class="material-info"><small>02 / Expressive geology</small><h3>Exotic &amp; Crystalline Quartzites</h3><p>Distinctive natural patterns and material character for considered architectural selections.</p></div></article>
+        <article class="material-card"><img src="https://images.openai.com/static-rsc-4/G1LFKiR-72rnoObzrvA46Vu_yHhjvu6pcDMzk4H0OoVnhdeA4f0kMaj0ek5XXWrfP8d_1ET2EK_BqrAY908tIbmzMtPdM5plqRNhjiRCVYsMW4AjqH_JQu1z4beYLsqWGW1sG1jy1VuVYtMpVyxMMJtoG-B73oLjq8HRZC3OQxc?purpose=inline" alt="Modern architectural space with stone finishes"><div class="material-info"><small>03 / Performance-led</small><h3>Commercial-Grade Granite</h3><p>Granite options assessed for the functional and aesthetic requirements of each project.</p></div></article>
+        <article class="material-card"><img src="https://images.openai.com/static-rsc-4/53OS3hN7vhv3WFlYSuwDSufcihlb7s8_k0d_uTNjywa_qjyIUNDOPFVRqyIRW4brO_0nifqOrWOAJE_zdCjS4F0Cb6w37jBAZqHR6JVKQtEx2UFSvCZZh2QY9Qwv6rzJ9G4hhMdlZHNyb9GQxzQ3_amy4szpUWdT6X-6Bb74auM?purpose=inline" alt="Contemporary interior showing architectural material detailing"><div class="material-info"><small>04 / Project-specific</small><h3>Limestone, Travertine &amp; Specialty Stone</h3><p>Limestone, travertine, and specialty architectural stone options evaluated against each project’s design, technical, and procurement requirements.</p></div></article>
+      </div>
+      <div class="material-note">Material imagery is illustrative. Specific stone varieties, finishes, dimensions, and availability are confirmed on a project-specific basis.</div>
+    </div>
+  </section>
+
+  <section class="section process" id="process">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">03 / The procurement process</div><h2>From project inquiry to material delivery.</h2><p>A structured sequence designed to maintain clarity, coordination, and accountability throughout the material supply process.</p></div>
+      <div class="process-list">
+        <div class="process-row"><div class="process-number">01</div><h3>Initial Project Inquiry</h3><p>Share the development overview, anticipated material requirements, estimated quantities, procurement stage, and relevant deadlines.</p></div>
+        <div class="process-row"><div class="process-number">02</div><h3>Project Review &amp; Qualification</h3><p>We review project scale, specifications, procurement timeline, and delivery requirements, clarifying outstanding information with the designated contact.</p></div>
+        <div class="process-row"><div class="process-number">03</div><h3>Material Sourcing &amp; Availability</h3><p>Coordinate with relevant sourcing partners to identify suitable stone options, availability, dimensions, finishes, sourcing locations, and preliminary commercial considerations.</p></div>
+        <div class="process-row"><div class="process-number">04</div><h3>Specification &amp; Commercial Alignment</h3><p>Review selections, quantities, fabrication requirements, pricing, procurement terms, lead times, and delivery expectations. Procurement proceeds subject to client approval and agreed terms.</p></div>
+        <div class="process-row"><div class="process-number">05</div><h3>Fabrication &amp; Production Coordination</h3><p>Following approval and authorization, coordinate applicable cutting, finishing, edge detailing, custom fabrication, and shipment preparation with manufacturing partners.</p></div>
+        <div class="process-row"><div class="process-number">06</div><h3>Shipping &amp; Delivery Coordination</h3><p>Coordinate shipment planning, transportation requirements, documentation, delivery scheduling, and receiving arrangements with relevant providers.</p></div>
+        <div class="process-row"><div class="process-number">07</div><h3>Delivery &amp; Project Handoff</h3><p>Coordinate delivery to the designated project location or agreed receiving facility. Installation remains the responsibility of the independent contractor engaged for the project.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section concepts" id="concepts">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">04 / Architectural material concepts</div><h2>Exploring the possibilities of natural stone.</h2><p>A visual exploration of architectural applications, material combinations, and custom stone design concepts relevant to the projects Talus &amp; Arch aims to support.</p></div>
+      <div class="concept-grid">
+        <article class="concept-card"><div class="concept-image"><img src="https://images.openai.com/static-rsc-4/E9XETDEHw-27UWDr9Si-wgSjDQ6eN1YQCac4nRcFX9030iphQk4m8nEjhW6cgL-MEpPWql0LT0au_Z9U9L2mHtTMoS1_bhKpxPkNLxgMGh-3oHUCWKpkzpEsWeTsnKY5TFAvj3BhaJXIi18nBZv5vRGGoBv6zkg0wtKEUyDFOR0?purpose=inline" alt="Conceptual luxury hospitality interior"><span class="concept-label">Illustrative concept</span></div><div class="concept-body"><small>01 / Hospitality</small><h3>Luxury Hospitality</h3><p>Conceptual exploration of premium stone applications within hospitality environments, including flooring, wall surfaces, and architectural detailing.</p></div></article>
+        <article class="concept-card"><div class="concept-image"><img src="https://images.openai.com/static-rsc-4/G1LFKiR-72rnoObzrvA46Vu_yHhjvu6pcDMzk4H0OoVnhdeA4f0kMaj0ek5XXWrfP8d_1ET2EK_BqrAY908tIbmzMtPdM5plqRNhjiRCVYsMW4AjqH_JQu1z4beYLsqWGW1sG1jy1VuVYtMpVyxMMJtoG-B73oLjq8HRZC3OQxc?purpose=inline" alt="Conceptual commercial architecture"><span class="concept-label">Illustrative concept</span></div><div class="concept-body"><small>02 / Commercial</small><h3>Commercial Architecture</h3><p>Conceptual application of natural stone within large-scale commercial architectural environments.</p></div></article>
+        <article class="concept-card"><div class="concept-image"><img src="https://images.openai.com/static-rsc-4/53OS3hN7vhv3WFlYSuwDSufcihlb7s8_k0d_uTNjywa_qjyIUNDOPFVRqyIRW4brO_0nifqOrWOAJE_zdCjS4F0Cb6w37jBAZqHR6JVKQtEx2UFSvCZZh2QY9Qwv6rzJ9G4hhMdlZHNyb9GQxzQ3_amy4szpUWdT6X-6Bb74auM?purpose=inline" alt="Conceptual custom stone interior detailing"><span class="concept-label">Illustrative concept</span></div><div class="concept-body"><small>03 / Custom fabrication</small><h3>Custom Stone Fabrication</h3><p>Conceptual exploration of custom-cut stone, precision detailing, and specialty fabrication applications.</p></div></article>
+      </div>
+      <p class="concept-disclaimer">The supplied architectural visuals are presented as illustrative concept designs and visualizations. They are not representations of commissioned Talus &amp; Arch projects, completed installations, or verified client engagements. Actual material selections, fabrication requirements, and project outcomes are determined by each project's specifications.</p>
+    </div>
+  </section>
+
+  <section class="section qualification" id="qualification">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">05 / Project qualification</div><h2>Built around projects with meaningful scope.</h2><p>Our procurement approach is structured for commercial and architectural requirements where material sourcing, fabrication planning, and logistics need to work together.</p></div>
+      <div class="qual-box qual-box-copy"><div><h3>Focused on substantial commercial and architectural projects.</h3><p>Our primary focus is commercial and architectural projects, typically beginning at approximately 5,000 square feet. Opportunities are evaluated individually based on material requirements, project scope, procurement feasibility, and commercial considerations.</p></div></div>
+    </div>
+  </section>
+
+  <section class="installation">
+    <div class="wrap install-grid">
+      <div><div class="eyebrow">06 / Installation &amp; project execution</div><h2>Procurement coordinated.<br>Installation independently performed.</h2></div>
+      <div class="install-copy"><p><strong>Installation is not performed by Talus &amp; Arch.</strong> All on-site installation, setting, placement, and associated construction work is performed by independent installation contractors engaged separately by the client or project management team.</p><p>Where appropriate, Talus &amp; Arch may assist in coordinating communication regarding material specifications and delivery requirements with the designated installation contractor. Installation services, labor, scheduling, workmanship, site preparation, and installation-related warranties remain the responsibility of the independently contracted installation provider.</p><p>Our responsibility is centered on coordinating procurement and delivery of the specified stone materials in accordance with the agreed project scope and commercial terms. Supplier quotations are presented to the client for review and approval before proceeding.</p><p>Under the supplier-direct model, the client contracts with and pays the selected supplier directly, unless otherwise agreed in writing. Any alternative commercial arrangement must be expressly documented between the relevant parties.</p></div>
+    </div>
+  </section>
+
+  <section class="section inquiry" id="inquiry">
+    <div class="wrap inquiry-grid">
+      <aside class="inquiry-aside"><div class="eyebrow">07 / Project sourcing inquiry</div><h2>Tell us about your project.</h2><p>Whether you are planning a development or preparing to procure materials for an active project, share the details below so we can review your requirements and determine appropriate next steps.</p><div class="aside-note">Talus &amp; Arch primarily supports opportunities beginning at approximately 5,000 sq. ft. Projects are evaluated individually.</div><p><strong>Every project begins with a closer look.</strong><br>Please allow several business days for an initial review and response. More detailed assessments may require additional information or partner coordination.</p></aside>
+      <div class="form-shell">
+        <div class="progress-top"><span id="stepLabel">Step 01 — Company &amp; contact</span><span id="stepCount">01 / 06</span></div><div class="progress"><span id="progressBar"></span></div>
+        <form id="inquiryForm">
+          <div class="form-step active">
+            <h3>Company &amp; project contact</h3><div class="fields">
+              <div class="field"><label>Company / organization *</label><input required name="company" placeholder="Company name"></div>
+              <div class="field"><label>Your name *</label><input required name="name" placeholder="Full name"></div>
+              <div class="field"><label>Your position / role *</label><select required name="role"><option value="">Select role</option><option>Owner / Developer</option><option>General Contractor</option><option>Project Manager</option><option>Procurement Director / Purchasing Manager</option><option>Architect / Designer</option><option>Construction Manager</option><option>Purchasing Agent</option><option>Other</option></select></div>
+              <div class="field"><label>Business email *</label><input required type="email" name="email" placeholder="name@company.com"></div>
+              <div class="field"><label>Direct phone number</label><input name="phone" placeholder="+1 ..."></div>
+              <div class="field"><label>Company website</label><input name="website" placeholder="https://"></div>
+            </div>
+          </div>
+          <div class="form-step">
+            <h3>Project information</h3><div class="fields">
+              <div class="field"><label>Project name *</label><input required name="project" placeholder="Project name"></div>
+              <div class="field"><label>Project type *</label><select required name="projectType"><option value="">Select project type</option><option>Commercial Development</option><option>Hospitality / Hotel</option><option>Multifamily Residential</option><option>Luxury Residential</option><option>Retail / Mixed-Use</option><option>Institutional / Public Development</option><option>Architectural / Specialty Project</option><option>Other</option></select></div>
+              <div class="field"><label>City *</label><input required name="city" placeholder="City"></div>
+              <div class="field"><label>State / region</label><input name="region" placeholder="State or region"></div>
+              <div class="field"><label>Country *</label><input required name="country" placeholder="Country"></div>
+              <div class="field full"><label>Brief project description</label><textarea name="description" placeholder="Tell us about the development and where natural stone will be incorporated."></textarea></div>
+            </div>
+          </div>
+          <div class="form-step">
+            <h3>Material requirements</h3><div class="fields">
+              <div class="field"><label>Primary material interest *</label><select required name="material"><option value="">Select material</option><option>Marble</option><option>Quartzite</option><option>Granite</option><option>Limestone</option><option>Travertine</option><option>Specialty Architectural Stone</option><option>Other Natural Stone</option><option>Multiple Material Types</option><option>Undetermined / Seeking Recommendations</option></select></div>
+              <div class="field"><label>Estimated quantity</label><input name="quantity" placeholder="e.g. 8,000 sq. ft. / 120 slabs"></div>
+              <div class="field full"><label>Required material specifications</label><textarea name="specifications" placeholder="Stone varieties, finishes, thicknesses, dimensions, color preferences, or technical requirements."></textarea></div>
+              <div class="field full"><label>Fabrication requirements</label><select name="fabrication"><option value="">Select if known</option><option>Standard Cut-to-Size</option><option>Custom Dimensions</option><option>Waterjet / CNC Fabrication</option><option>Specialty Edge Profiles</option><option>Multiple Fabrication Requirements</option><option>Not Yet Determined</option></select></div>
+            </div>
+          </div>
+          <div class="form-step">
+            <h3>Procurement status &amp; timeline</h3><div class="fields">
+              <div class="field full"><label>Current procurement stage *</label><select required name="stage"><option value="">Select current stage</option><option>Early Planning / Concept Development</option><option>Material Research &amp; Budgeting</option><option>Design &amp; Specification Development</option><option>Preparing for Bid / Tender</option><option>Currently Accepting Supplier Proposals</option><option>Vendor Selection / Procurement Review</option><option>Ready for Purchase / Contract Award</option><option>Existing Project Requiring Additional Material</option></select></div>
+              <div class="field"><label>Anticipated procurement / award date</label><input type="date" name="awardDate"></div>
+              <div class="field"><label>Bid / proposal deadline</label><input type="date" name="bidDate"></div>
+              <div class="field"><label>Required material delivery date</label><input type="date" name="deliveryDate"></div>
+              <div class="field"><label>Construction / installation schedule</label><input name="schedule" placeholder="e.g. phased delivery, Q3 2027"></div>
+            </div>
+          </div>
+          <div class="form-step">
+            <h3>Supporting documentation</h3><div class="fields">
+              <div class="field full"><label>Attach project documents</label><input type="file" name="documents" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.dwg,.dxf"></div>
+              <div class="field full"><label>Examples of useful documents</label><textarea readonly>Architectural drawings, stone schedules, material specifications, quantity takeoffs, finish schedules, bid documents, project renderings, or scope of work.</textarea></div>
+            </div>
+            <p class="form-fine">Prototype note: file selection is demonstrated in this preview only. No files are uploaded or stored.</p>
+          </div>
+          <div class="form-step">
+            <h3>Additional information</h3><div class="fields">
+              <div class="field full"><label>Anything else we should know?</label><textarea name="additional" placeholder="Share any other sourcing expectations, procurement requirements, or delivery considerations."></textarea></div>
+              <div class="field full"><label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400"><input required type="checkbox" style="width:auto;margin-top:3px"> I authorize Talus &amp; Arch to review this information and contact me regarding this project.</label></div>
+            </div>
+            <p class="form-fine">Submitting an inquiry does not constitute a procurement commitment, material reservation, quotation, or guarantee of availability.</p>
+          </div>
+          <div class="form-nav"><button class="btn btn-light" type="button" id="prevBtn" style="visibility:hidden">← Back</button><button class="btn btn-dark" type="button" id="nextBtn">Continue →</button></div>
+        </form>
+        <div class="form-success" id="formSuccess"><strong>Preview submission complete.</strong>This demonstration form does not transmit inquiries or documents. Live email delivery, secure file handling, and automated confirmations must be connected and tested before the website launches.</div>
+        <p class="form-fine">Initial response timing may vary depending on project complexity and inquiry volume. Please allow several business days for review and follow-up.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="#top"><div class="brand-mark"><span>T</span></div><div><div class="brand-name">TALUS &amp; ARCH</div><span class="brand-sub">STONE ATELIER</span></div></a><p>Architectural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments. From material evaluation and supplier quotations to fabrication arrangements and delivery planning.</p></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#capabilities">Capabilities</a><a href="#materials">Material focus</a><a href="#process">Procurement process</a><a href="#concepts">Architectural concepts</a><a href="#qualification">Project qualification</a></div>
+      <div class="footer-col"><h4>Project inquiries</h4><a href="mailto:info@talusandarch.com">info@talusandarch.com</a><p>Have a project in mind?<br>Let's review your material requirements.</p><a href="#inquiry">Submit a sourcing inquiry ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TALUS &amp; ARCH. ALL RIGHTS RESERVED.</span><span>ARCHITECTURAL STONE SOURCING &amp; PROCUREMENT.</span></div>
+    <p class="disclaimer">Talus &amp; Arch coordinates material procurement, fabrication arrangements, and delivery logistics. Installation services are independently contracted. Concept imagery is illustrative and does not represent completed company projects.</p>
+  </div>
+</footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+  const steps=[...document.querySelectorAll('.form-step')],next=document.getElementById('nextBtn'),prev=document.getElementById('prevBtn'),bar=document.getElementById('progressBar'),label=document.getElementById('stepLabel'),count=document.getElementById('stepCount'),form=document.getElementById('inquiryForm');let current=0;
+  const names=['Company & contact','Project information','Material requirements','Procurement timeline','Supporting documentation','Additional information'];
+  function showStep(){steps.forEach((s,i)=>s.classList.toggle('active',i===current));bar.style.width=((current+1)/steps.length*100)+'%';label.textContent='Step '+String(current+1).padStart(2,'0')+' — '+names[current];count.textContent=String(current+1).padStart(2,'0')+' / 06';prev.style.visibility=current===0?'hidden':'visible';next.textContent=current===steps.length-1?'Submit preview ↗':'Continue →'}
+  function validStep(){const fields=[...steps[current].querySelectorAll('input,select,textarea')];for(const el of fields){if(el.required&&!el.checkValidity()){el.reportValidity();return false}}return true}
+  next.addEventListener('click',()=>{if(!validStep())return;if(current<steps.length-1){current++;showStep()}else{form.style.display='none';document.getElementById('formSuccess').style.display='block';bar.style.width='100%';label.textContent='Inquiry preview complete';count.textContent='06 / 06'}});
+  prev.addEventListener('click',()=>{if(current>0){current--;showStep()}});
+  showStep();
+</script>
+</body>
+</html>
