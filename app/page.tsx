@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 
 const imageSources = {
   marble:
@@ -30,7 +31,7 @@ const materials = [
   ["Distinctive detailing", "Specialty Architectural Stone", "Specialty natural stone options assessed against each project’s specifications and commercial requirements.", imageSources.architecture, "Specialty architectural stone in a modern interior"],
 ];
 
-const process = [
+const procurementProcess = [
   ["Initial Project Inquiry", "Share the development overview, anticipated material requirements, estimated quantities, procurement stage, and relevant deadlines."],
   ["Project Review & Qualification", "We review project scale, specifications, procurement timeline, and delivery requirements, clarifying outstanding information with the designated contact."],
   ["Material Sourcing & Availability", "Coordinate with relevant sourcing partners to identify suitable stone options, availability, dimensions, finishes, sourcing locations, and preliminary commercial considerations."],
@@ -94,6 +95,7 @@ export default function Home() {
 
     setSending(true);
     setMessage("");
+    setReference("");
     try {
       const formData = new FormData(event.currentTarget);
       const fileList = formData.getAll("documents").filter((entry): entry is File => entry instanceof File && entry.size > 0);
@@ -110,7 +112,7 @@ export default function Home() {
         });
         const presign = await presignResponse.json();
         if (!presignResponse.ok) {
-          throw new Error(presign.detail || "A document could not be prepared for secure upload.");
+          throw new Error(typeof presign.detail === "string" ? presign.detail : "A document could not be prepared for secure upload.");
         }
 
         const uploadResponse = await fetch(presign.upload_url, {
@@ -147,7 +149,7 @@ export default function Home() {
           setStep(0);
           return;
         }
-        throw new Error(result.detail || "The inquiry could not be submitted. Please try again.");
+        throw new Error(typeof result.detail === "string" ? result.detail : "The inquiry could not be submitted. Please try again.");
       }
 
       setReference(result.inquiry_id);
@@ -244,13 +246,13 @@ export default function Home() {
         <section className="section process-section" id="process">
           <div className="wrap">
             <SectionHead eyebrow="03 / The procurement process" title="From project inquiry to material delivery." description="A structured sequence designed to maintain clarity, coordination, and accountability throughout the material supply process." />
-            <div className="process-list">{process.map(([title, copy], index) => <article className="process-row" key={title}><div className="process-number">{String(index + 1).padStart(2, "0")}</div><h3>{title}</h3><p>{copy}</p></article>)}</div>
+            <div className="process-list">{procurementProcess.map(([title, copy], index) => <article className="process-row" key={title}><div className="process-number">{String(index + 1).padStart(2, "0")}</div><h3>{title}</h3><p>{copy}</p></article>)}</div>
           </div>
         </section>
 
         <section className="section concepts" id="concepts">
           <div className="wrap">
-            <SectionHead eyebrow="04 / Architectural material concepts" title="Exploring the possibilities of natural stone." description="A visual exploration of architectural applications, material combinations, and custom stone design concepts relevant to the projects Talus &amp; Arch aims to support." />
+            <SectionHead eyebrow="04 / Architectural material concepts" title="Exploring the possibilities of natural stone." description="A visual exploration of architectural applications, material combinations, and custom stone design concepts relevant to the projects Talus & Arch aims to support." />
             <div className="concept-grid">{concepts.map(([eyebrow, title, copy, image, alt], index) => <article className="concept-card" key={title}>
               <div className="concept-image"><Image src={image} alt={alt} fill sizes="(max-width: 700px) 100vw, 33vw" /><span className="concept-label">Illustrative concept</span></div>
               <div className="concept-body"><small>{String(index + 1).padStart(2, "0")} / {eyebrow}</small><h3>{title}</h3><p>{copy}</p></div>
@@ -362,6 +364,6 @@ function SectionHead({ eyebrow, title, description }: { eyebrow: string; title: 
   return <div className="section-head"><div className="eyebrow">{eyebrow}</div><h2>{title}</h2><p>{description}</p></div>;
 }
 
-function Field({ label, full = false, children }: { label: string; full?: boolean; children: React.ReactNode }) {
+function Field({ label, full = false, children }: { label: string; full?: boolean; children: ReactNode }) {
   return <div className={`field${full ? " full" : ""}`}><label className="field-label">{label}{children}</label></div>;
 }
