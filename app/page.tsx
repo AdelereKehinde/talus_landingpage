@@ -236,7 +236,7 @@ export default function Home() {
       }
 
       if (response.status === 201) {
-        setReference(result.inquiry_id);
+        setReference(result.inquiry_id ?? "");
         setMessage("Thank you. Your project inquiry has been received.");
         formRef.current?.reset();
         idempotencyKeyRef.current = "";
