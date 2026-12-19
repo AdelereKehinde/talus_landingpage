@@ -52,7 +52,6 @@ const steps = [
   "Project information",
   "Material requirements",
   "Procurement timeline",
-  "Supporting documentation",
   "Additional information",
 ];
 
@@ -65,9 +64,6 @@ const dataKeys = [
   "fabrication", "stage", "awardDate", "bidDate", "deliveryDate",
   "schedule", "additional", "consent",
 ] as const;
-
-const allowedFileExtensions = ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png", "dwg", "dxf"];
-const maxFileSize = 25 * 1024 * 1024;
 
 type InquiryApiResponse = {
   inquiry_id?: string;
@@ -118,26 +114,6 @@ export default function Home() {
     }
 
     const formData = new FormData(event.currentTarget);
-    const fileList = formData
-      .getAll("documents")
-      .filter((entry): entry is File => entry instanceof File && entry.size > 0);
-
-    if (fileList.length > 10) {
-      setMessage("You can attach up to 10 files.");
-      return;
-    }
-
-    for (const file of fileList) {
-      const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-      if (!allowedFileExtensions.includes(extension)) {
-        setMessage(`The file "${file.name}" has an unsupported extension. Allowed extensions: ${allowedFileExtensions.join(", ")}.`);
-        return;
-      }
-      if (file.size > maxFileSize) {
-        setMessage(`The file "${file.name}" exceeds the 25 MB limit.`);
-        return;
-      }
-    }
 
     const consentControl = event.currentTarget.elements.namedItem("consent");
     if (!(consentControl instanceof HTMLInputElement) || !consentControl.checked) {
@@ -183,71 +159,10 @@ export default function Home() {
     setReference("");
 
     try {
-      const uploadKeys: string[] = [];
-
-      for (const file of fileList) {
-        const presignResponse = await fetch(`${apiBase}/api/uploads/presign`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ file_name: file.name, size: file.size }),
-        });
-
-        let presign: {
-          upload_url?: string;
-          object_key?: string;
-          content_type?: string;
-          detail?: unknown;
-        };
-        try {
-          presign = await presignResponse.json();
-        } catch {
-          presign = {};
-        }
-
-        if (!presignResponse.ok) {
-          console.error("[inquiry] presign failed", {
-            status: presignResponse.status,
-            body: presign,
-          });
-          if (typeof presign.detail === "string") throw new Error(presign.detail);
-          throw new Error("A document could not be prepared for secure upload.");
-        }
-        if (!presign.upload_url || !presign.object_key || !presign.content_type) {
-          throw new Error("The upload service returned an incomplete response.");
-        }
-
-        let uploadResponse: Response;
-        try {
-          uploadResponse = await fetch(presign.upload_url, {
-            method: "PUT",
-            headers: { "Content-Type": presign.content_type },
-            body: file,
-          });
-        } catch (error) {
-          if (error instanceof TypeError) {
-            console.error("[inquiry] upload request failed", {
-              error,
-              host: new URL(presign.upload_url).host,
-            });
-            throw new Error("The file upload was blocked by the browser. The storage bucket CORS settings must allow this site's origin, the PUT method and the Content-Type header.");
-          }
-          throw error;
-        }
-        if (!uploadResponse.ok) {
-          const responseText = await uploadResponse.text();
-          console.error("[inquiry] upload failed", {
-            status: uploadResponse.status,
-            body: responseText,
-          });
-          throw new Error(`Document upload failed (HTTP ${uploadResponse.status}).`);
-        }
-        uploadKeys.push(presign.object_key);
-      }
-
       const requestBody = JSON.stringify({
         idempotency_key: idempotencyKeyRef.current,
         data,
-        upload_keys: uploadKeys,
+        upload_keys: [],
       });
       console.info("[inquiry] request body =", requestBody);
 
@@ -443,9 +358,9 @@ export default function Home() {
           <div className="wrap inquiry-grid">
             <aside className="inquiry-aside"><div className="eyebrow">07 / Project sourcing inquiry</div><h2>Tell us about your project.</h2><p>Whether you are planning a development or preparing to procure materials for an active project, share the details below so we can review your requirements and determine appropriate next steps.</p><div className="aside-note">Talus &amp; Arch primarily supports opportunities beginning at approximately 5,000 sq. ft. Projects are evaluated individually.</div><p><strong>Every project begins with a closer look.</strong><br />Please allow several business days for an initial review and response. More detailed assessments may require additional information or partner coordination.</p></aside>
             <div className="form-shell">
-              <div className="progress-top"><span>Step {String(step + 1).padStart(2, "0")} — {steps[step]}</span><span>{String(step + 1).padStart(2, "0")} / 06</span></div>
-              <div className="progress" role="progressbar" aria-label="Inquiry form progress" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={6}><span style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
-              <form ref={formRef} noValidate onSubmit={(event) => { if (step < steps.length - 1) { event.preventDefault(); continueForm(); } else { void submitInquiry(event); } }} encType="multipart/form-data">
+              <div className="progress-top"><span>Step {String(step + 1).padStart(2, "0")} — {steps[step]}</span><span>{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span></div>
+              <div className="progress" role="progressbar" aria-label="Inquiry form progress" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={steps.length}><span style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
+              <form ref={formRef} noValidate onSubmit={(event) => { if (step < steps.length - 1) { event.preventDefault(); continueForm(); } else { void submitInquiry(event); } }}>
                 <div className={`form-step${step === 0 ? " active" : ""}`} data-step="0">
                   <h3>Company &amp; project contact</h3><div className="fields">
                     <Field label="Company / organization *"><input required name="company" placeholder="Company name" autoComplete="organization" /></Field>
@@ -484,13 +399,6 @@ export default function Home() {
                   </div>
                 </div>
                 <div className={`form-step${step === 4 ? " active" : ""}`} data-step="4">
-                  <h3>Supporting documentation</h3><div className="fields">
-                    <Field label="Attach project documents" full><input type="file" name="documents" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.dwg,.dxf" /><span className="field-help">PDF, Office documents, images, DWG or DXF; up to 25 MB per file, maximum 10 files.</span></Field>
-                    <Field label="Examples of useful documents" full><textarea readOnly value="Architectural drawings, stone schedules, material specifications, quantity takeoffs, finish schedules, bid documents, project renderings, or scope of work." /></Field>
-                  </div>
-                  <p className="form-fine">Files are sent directly to private document storage using short-lived upload links. Only files attached to a submitted inquiry are retained.</p>
-                </div>
-                <div className={`form-step${step === 5 ? " active" : ""}`} data-step="5">
                   <h3>Additional information</h3><div className="fields">
                     <Field label="Anything else we should know?" full><textarea name="additional" placeholder="Share any other sourcing expectations, procurement requirements, or delivery considerations." /></Field>
                     <div className="field full consent-field"><label><input required type="checkbox" name="consent" /> I authorize Talus &amp; Arch to review this information and contact me regarding this project.</label></div>
