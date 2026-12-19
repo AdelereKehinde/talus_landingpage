@@ -106,6 +106,10 @@ export default function Home() {
   }
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
+    if (sending) {
+      event.preventDefault();
+      return;
+    }
     event.preventDefault();
     if (!validateCurrentStep()) return;
     if (!apiBase) {
@@ -174,6 +178,7 @@ export default function Home() {
     }
 
     setSending(true);
+    console.info("[inquiry] apiBase =", apiBase);
     setMessage("");
     setReference("");
 
@@ -200,6 +205,10 @@ export default function Home() {
         }
 
         if (!presignResponse.ok) {
+          console.error("[inquiry] presign failed", {
+            status: presignResponse.status,
+            body: presign,
+          });
           if (typeof presign.detail === "string") throw new Error(presign.detail);
           throw new Error("A document could not be prepared for secure upload.");
         }
@@ -207,26 +216,55 @@ export default function Home() {
           throw new Error("The upload service returned an incomplete response.");
         }
 
-        const uploadResponse = await fetch(presign.upload_url, {
-          method: "PUT",
-          headers: { "Content-Type": presign.content_type },
-          body: file,
-        });
+        let uploadResponse: Response;
+        try {
+          uploadResponse = await fetch(presign.upload_url, {
+            method: "PUT",
+            headers: { "Content-Type": presign.content_type },
+            body: file,
+          });
+        } catch (error) {
+          if (error instanceof TypeError) {
+            console.error("[inquiry] upload request failed", {
+              error,
+              host: new URL(presign.upload_url).host,
+            });
+            throw new Error("The file upload was blocked by the browser. The storage bucket CORS settings must allow this site's origin, the PUT method and the Content-Type header.");
+          }
+          throw error;
+        }
         if (!uploadResponse.ok) {
-          throw new Error("A document upload failed. Please try again or submit without the attachment.");
+          const responseText = await uploadResponse.text();
+          console.error("[inquiry] upload failed", {
+            status: uploadResponse.status,
+            body: responseText,
+          });
+          throw new Error(`Document upload failed (HTTP ${uploadResponse.status}).`);
         }
         uploadKeys.push(presign.object_key);
       }
 
-      const response = await fetch(`${apiBase}/api/inquiries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          idempotency_key: idempotencyKeyRef.current,
-          data,
-          upload_keys: uploadKeys,
-        }),
+      const requestBody = JSON.stringify({
+        idempotency_key: idempotencyKeyRef.current,
+        data,
+        upload_keys: uploadKeys,
       });
+      console.info("[inquiry] request body =", requestBody);
+
+      let response: Response;
+      try {
+        response = await fetch(`${apiBase}/api/inquiries`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: requestBody,
+        });
+      } catch (error) {
+        if (error instanceof TypeError) {
+          console.error("[inquiry] request failed", { error, apiBase });
+          throw new Error("Could not reach the inquiry service. Check NEXT_PUBLIC_API_URL and that this site's origin is allowed by the backend CORS settings.");
+        }
+        throw error;
+      }
 
       let result: InquiryApiResponse = {};
       try {
@@ -236,7 +274,7 @@ export default function Home() {
       }
 
       if (response.status === 201) {
-        setReference(result.inquiry_id);
+        setReference(result.inquiry_id ?? "");
         setMessage("Thank you. Your project inquiry has been received.");
         formRef.current?.reset();
         idempotencyKeyRef.current = "";
@@ -265,10 +303,18 @@ export default function Home() {
       }
 
       if (typeof result.detail === "string") {
+        console.error("[inquiry] request failed", {
+          status: response.status,
+          body: result,
+        });
         setMessage(result.detail);
         return;
       }
 
+      console.error("[inquiry] request failed", {
+        status: response.status,
+        body: result,
+      });
       setMessage("The inquiry could not be submitted. Please try again.");
     } catch (error) {
       if (error instanceof TypeError) {
