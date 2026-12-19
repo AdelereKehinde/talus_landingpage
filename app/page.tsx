@@ -176,7 +176,7 @@ export default function Home() {
       } catch (error) {
         if (error instanceof TypeError) {
           console.error("[inquiry] request failed", { error, apiBase });
-          throw new Error("Could not reach the inquiry service. Check NEXT_PUBLIC_API_URL and that this site's origin is allowed by the backend CORS settings.");
+          throw new Error("Check your internet connection or try again later.");
         }
         throw error;
       }
