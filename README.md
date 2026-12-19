@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the verified production URL and `NEXT_PUBLIC_INQUIRY_API_URL` to the deployed inquiry API URL. Set `GOOGLE_SITE_VERIFICATION` only when a Search Console verification token is available. The sitemap and canonical URL are emitted once the site URL is configured.
+Set `NEXT_PUBLIC_SITE_URL` to the verified production URL and `NEXT_PUBLIC_API_URL` to the deployed inquiry API URL. Set `GOOGLE_SITE_VERIFICATION` only when a Search Console verification token is available. The sitemap and canonical URL are emitted once the site URL is configured.
 
 The existing prototype imagery is served through Next.js image optimization with AVIF/WebP output. The supplied visual references are illustrative, not completed Talus & Arch projects. No project history, supplier partnership, or credential has been added.
 

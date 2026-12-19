@@ -56,7 +56,26 @@ const steps = [
   "Additional information",
 ];
 
-const apiBase = process.env.NEXT_PUBLIC_INQUIRY_API_URL?.replace(/\/$/, "");
+const apiBase = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+
+const dataKeys = [
+  "company", "name", "role", "email", "phone", "website",
+  "project", "projectType", "city", "region", "country",
+  "description", "material", "quantity", "specifications",
+  "fabrication", "stage", "awardDate", "bidDate", "deliveryDate",
+  "schedule", "additional", "consent",
+] as const;
+
+const allowedFileExtensions = ["pdf", "doc", "docx", "xls", "xlsx", "jpg", "jpeg", "png", "dwg", "dxf"];
+const maxFileSize = 25 * 1024 * 1024;
+
+type InquiryApiResponse = {
+  inquiry_id?: string;
+  detail?:
+    | string
+    | { stored?: boolean; inquiry_id?: string }
+    | Array<{ msg?: string }>;
+};
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,6 +84,7 @@ export default function Home() {
   const [message, setMessage] = useState("");
   const [reference, setReference] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const idempotencyKeyRef = useRef("");
 
   function validateCurrentStep() {
     const activeStep = formRef.current?.querySelector<HTMLElement>(
@@ -93,26 +113,98 @@ export default function Home() {
       return;
     }
 
+    const formData = new FormData(event.currentTarget);
+    const fileList = formData
+      .getAll("documents")
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0);
+
+    if (fileList.length > 10) {
+      setMessage("You can attach up to 10 files.");
+      return;
+    }
+
+    for (const file of fileList) {
+      const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+      if (!allowedFileExtensions.includes(extension)) {
+        setMessage(`The file "${file.name}" has an unsupported extension. Allowed extensions: ${allowedFileExtensions.join(", ")}.`);
+        return;
+      }
+      if (file.size > maxFileSize) {
+        setMessage(`The file "${file.name}" exceeds the 25 MB limit.`);
+        return;
+      }
+    }
+
+    const consentControl = event.currentTarget.elements.namedItem("consent");
+    if (!(consentControl instanceof HTMLInputElement) || !consentControl.checked) {
+      setMessage("Please provide consent before submitting the inquiry.");
+      return;
+    }
+
+    const data = Object.fromEntries(
+      dataKeys.map((key) => [key, key === "consent" ? "on" : String(formData.get(key) ?? "")]),
+    ) as Record<(typeof dataKeys)[number], string>;
+
+    for (const key of dataKeys) {
+      data[key] = typeof data[key] === "string" ? data[key].trim() : "";
+    }
+    data.consent = "on";
+
+    const requiredKeys = ["company", "name", "role", "email", "project", "projectType", "city", "country", "material", "stage", "consent"] as const;
+    const missingRequired = requiredKeys.find((key) => key !== "consent" && data[key].length === 0);
+    if (missingRequired) {
+      setMessage(`Please complete the required ${missingRequired} field.`);
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) || data.email.length > 320) {
+      setMessage("Please enter a valid business email.");
+      return;
+    }
+
+    for (const key of dataKeys) {
+      if (data[key].length > 4000 || ((key === "company" || key === "name" || key === "project") && data[key].length > 200)) {
+        setMessage(`The ${key} field is too long.`);
+        return;
+      }
+    }
+
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = crypto.randomUUID();
+    }
+
     setSending(true);
     setMessage("");
     setReference("");
+
     try {
-      const formData = new FormData(event.currentTarget);
-      const fileList = formData.getAll("documents").filter((entry): entry is File => entry instanceof File && entry.size > 0);
       const uploadKeys: string[] = [];
 
       for (const file of fileList) {
         const presignResponse = await fetch(`${apiBase}/api/uploads/presign`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            file_name: file.name,
-            size: file.size,
-          }),
+          body: JSON.stringify({ file_name: file.name, size: file.size }),
         });
-        const presign = await presignResponse.json();
+
+        let presign: {
+          upload_url?: string;
+          object_key?: string;
+          content_type?: string;
+          detail?: unknown;
+        };
+        try {
+          presign = await presignResponse.json();
+        } catch {
+          presign = {};
+        }
+
         if (!presignResponse.ok) {
-          throw new Error(typeof presign.detail === "string" ? presign.detail : "A document could not be prepared for secure upload.");
+          if (typeof presign.detail === "string") throw new Error(presign.detail);
+          throw new Error("A document could not be prepared for secure upload.");
+        }
+        if (!presign.upload_url || !presign.object_key || !presign.content_type) {
+          throw new Error("The upload service returned an incomplete response.");
         }
 
         const uploadResponse = await fetch(presign.upload_url, {
@@ -126,38 +218,64 @@ export default function Home() {
         uploadKeys.push(presign.object_key);
       }
 
-      const data: Record<string, string> = {};
-      formData.forEach((value, key) => {
-        if (typeof value === "string" && key !== "documents") data[key] = value;
-      });
-
       const response = await fetch(`${apiBase}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          idempotency_key: crypto.randomUUID(),
+          idempotency_key: idempotencyKeyRef.current,
           data,
           upload_keys: uploadKeys,
         }),
       });
-      const result = await response.json();
-      if (!response.ok) {
-        if (result.detail?.stored && result.detail?.inquiry_id) {
-          setReference(result.detail.inquiry_id);
-          setMessage("Your inquiry was stored, but an email notification could not be confirmed. Please contact info@talusandarch.com and include the reference below.");
-          formRef.current?.reset();
-          setStep(0);
-          return;
-        }
-        throw new Error(typeof result.detail === "string" ? result.detail : "The inquiry could not be submitted. Please try again.");
+
+      let result: InquiryApiResponse = {};
+      try {
+        result = await response.json() as InquiryApiResponse;
+      } catch {
+        result = {};
       }
 
-      setReference(result.inquiry_id);
-      setMessage("Thank you. Your project inquiry has been received.");
-      formRef.current?.reset();
-      setStep(0);
+      if (response.status === 201) {
+        setReference(result.inquiry_id);
+        setMessage("Thank you. Your project inquiry has been received.");
+        formRef.current?.reset();
+        idempotencyKeyRef.current = "";
+        setStep(0);
+        return;
+      }
+
+      if (
+        response.status === 502
+        && typeof result.detail === "object"
+        && !Array.isArray(result.detail)
+        && result.detail.stored === true
+        && result.detail.inquiry_id
+      ) {
+        setReference(result.detail.inquiry_id);
+        setMessage("Thank you. Your project inquiry has been received.");
+        formRef.current?.reset();
+        idempotencyKeyRef.current = "";
+        setStep(0);
+        return;
+      }
+
+      if (response.status === 422 && Array.isArray(result.detail) && result.detail.length > 0) {
+        setMessage(typeof result.detail[0].msg === "string" ? result.detail[0].msg : "The inquiry could not be validated.");
+        return;
+      }
+
+      if (typeof result.detail === "string") {
+        setMessage(result.detail);
+        return;
+      }
+
+      setMessage("The inquiry could not be submitted. Please try again.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "The inquiry could not be submitted. Please try again.");
+      if (error instanceof TypeError) {
+        setMessage("Could not reach the server. Please try again.");
+      } else {
+        setMessage(error instanceof Error ? error.message : "The inquiry could not be submitted. Please try again.");
+      }
     } finally {
       setSending(false);
     }
@@ -321,7 +439,7 @@ export default function Home() {
                 </div>
                 <div className={`form-step${step === 4 ? " active" : ""}`} data-step="4">
                   <h3>Supporting documentation</h3><div className="fields">
-                    <Field label="Attach project documents" full><input type="file" name="documents" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.dwg,.dxf" /><span className="field-help">PDF, Office documents, images, DWG or DXF; up to 25 MB per file.</span></Field>
+                    <Field label="Attach project documents" full><input type="file" name="documents" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.dwg,.dxf" /><span className="field-help">PDF, Office documents, images, DWG or DXF; up to 25 MB per file, maximum 10 files.</span></Field>
                     <Field label="Examples of useful documents" full><textarea readOnly value="Architectural drawings, stone schedules, material specifications, quantity takeoffs, finish schedules, bid documents, project renderings, or scope of work." /></Field>
                   </div>
                   <p className="form-fine">Files are sent directly to private document storage using short-lived upload links. Only files attached to a submitted inquiry are retained.</p>
