@@ -23,12 +23,12 @@ const capabilities = [
 ];
 
 const materials = [
-  ["Residential architecture", "Stone-Clad Residence", "Calacatta and other premium marble varieties for refined architectural and interior applications.", "/talus1.jpeg", "Modern stone-clad residence with a reflecting pool"],
-  ["Bathroom design", "Natural Stone Bathroom", "Distinctive natural patterns and material character for considered architectural selections.", "/talus2.jpeg", "Bathroom finished with light natural stone and marble"],
-  ["Hospitality interiors", "Luxury Stone Lobby", "Granite options assessed for the functional and aesthetic requirements of each project.", "/talus3.jpeg", "Hospitality lobby with dramatic dark stone walls"],
-  ["Kitchen design", "Natural Stone Kitchen", "Limestone options evaluated against each project’s design, technical, and procurement requirements.", "/talus4.jpeg", "Contemporary kitchen with a natural stone island"],
-  ["Exterior architecture", "Stone-Clad Residence", "Travertine selections considered for project-specific finishes, dimensions, and intended applications.", "/talus5.jpeg", "Modern residence with a stone facade and landscaped courtyard"],
-  ["Living spaces", "Stone Fireplace Feature", "Specialty natural stone options assessed against each project’s specifications and commercial requirements.", "/talus6.jpeg", "Living room with a dramatic stone fireplace feature wall"],
+  ["Residential architecture", "Stone-Clad Residence", "Natural stone cladding brings warmth, texture, and architectural depth to a contemporary residence, while coordinating carefully with glazing, landscaping, and reflecting-water features.", "/talus1.jpeg", "Modern stone-clad residence with a reflecting pool"],
+  ["Bathroom design", "Natural Stone Bathroom", "Light natural stone creates a calm, luxurious bathroom environment, with marble surfaces and soft veining carried across walls, flooring, cabinetry, and a spacious shower design.", "/talus5.jpeg", "Bathroom finished with light natural stone and marble"],
+  ["Hospitality interiors", "Luxury Stone Lobby", "Dramatic stone wall panels add scale and character to hospitality interiors, complemented by refined furnishings, warm lighting, and a balanced commercial-grade stone palette.", "/talus3.jpeg", "Hospitality lobby with dramatic dark stone walls"],
+  ["Kitchen design", "Natural Stone Kitchen", "A statement stone island anchors the kitchen, while coordinated marble surfaces, subtle veining, and natural finishes create a refined space for everyday use and entertaining.", "/talus4.jpeg", "Contemporary kitchen with a natural stone island"],
+  ["Exterior architecture", "Stone-Clad Facade", "Dimensioned stone panels and precise jointing define a modern exterior facade, bringing a durable, architectural finish to the building’s terraces, columns, and landscaped entry.", "/talus2.jpeg", "Modern residence with a stone facade and landscaped courtyard"],
+  ["Living spaces", "Stone Fireplace Feature", "Large-format natural stone creates a dramatic fireplace wall, providing striking veining and visual continuity across the living room’s architectural planes and interior finishes.", "/talus6.jpeg", "Living room with a dramatic stone fireplace feature wall"],
 ];
 
 const procurementProcess = [
