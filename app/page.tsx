@@ -23,12 +23,12 @@ const capabilities = [
 ];
 
 const materials = [
-  ["Distinctive surfaces", "Marble", "Calacatta and other premium marble varieties for refined architectural and interior applications.", imageSources.marble, "Light natural marble surface in an architectural interior"],
-  ["Expressive geology", "Exotic & Crystalline Quartzites", "Distinctive natural patterns and material character for considered architectural selections.", imageSources.quartzite, "Natural stone and quartzite-inspired interior finishes"],
-  ["Performance-led", "Commercial-Grade Granite", "Granite options assessed for the functional and aesthetic requirements of each project.", imageSources.architecture, "Modern architectural space with stone finishes"],
-  ["Project-specific", "Limestone", "Limestone options evaluated against each project’s design, technical, and procurement requirements.", imageSources.marble, "Limestone-inspired architectural material detailing"],
-  ["Softly textured", "Travertine", "Travertine selections considered for project-specific finishes, dimensions, and intended applications.", imageSources.quartzite, "Travertine-inspired natural stone interior finishes"],
-  ["Distinctive detailing", "Specialty Architectural Stone", "Specialty natural stone options assessed against each project’s specifications and commercial requirements.", imageSources.architecture, "Specialty architectural stone in a modern interior"],
+  ["Distinctive surfaces", "Marble", "Calacatta and other premium marble varieties for refined architectural and interior applications.", "/talus1.jpeg", "Modern stone-clad residence with a reflecting pool"],
+  ["Expressive geology", "Exotic & Crystalline Quartzites", "Distinctive natural patterns and material character for considered architectural selections.", "/talus2.jpeg", "Bathroom finished with light natural stone and marble"],
+  ["Performance-led", "Commercial-Grade Granite", "Granite options assessed for the functional and aesthetic requirements of each project.", "/talus3.jpeg", "Hospitality lobby with dramatic dark stone walls"],
+  ["Project-specific", "Limestone", "Limestone options evaluated against each project’s design, technical, and procurement requirements.", "/talus4.jpeg", "Contemporary kitchen with a natural stone island"],
+  ["Softly textured", "Travertine", "Travertine selections considered for project-specific finishes, dimensions, and intended applications.", "/talus5.jpeg", "Modern residence with a stone facade and landscaped courtyard"],
+  ["Distinctive detailing", "Specialty Architectural Stone", "Specialty natural stone options assessed against each project’s specifications and commercial requirements.", "/talus6.jpeg", "Living room with a dramatic stone fireplace feature wall"],
 ];
 
 const procurementProcess = [
