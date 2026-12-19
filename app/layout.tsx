@@ -11,6 +11,11 @@ export const metadata: Metadata = {
   description:
     "Talus & Arch provides architectural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments.",
   applicationName: "Talus & Arch",
+  icons: {
+    icon: [{ url: "/talus.png", type: "image/png" }],
+    shortcut: "/talus.png",
+    apple: "/talus.png",
+  },
   openGraph: {
     title: "Talus & Arch | Architectural Stone Sourcing & Procurement",
     description:
@@ -18,8 +23,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://images.openai.com/static-rsc-4/G1LFKiR-72rnoObzrvA46Vu_yHhjvu6pcDMzk4H0OoVnhdeA4f0kMaj0ek5XXWrfP8d_1ET2EK_BqrAY908tIbmzMtPdM5plqRNhjiRCVYsMW4AjqH_JQu1z4beYLsqWGW1sG1jy1VuVYtMpVyxMMJtoG-B73oLjq8HRZC3OQxc?purpose=inline",
-        alt: "Modern architectural space with natural stone finishes",
+        url: "/talus.png",
+        alt: "Talus & Arch logo",
       },
     ],
   },

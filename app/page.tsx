@@ -178,9 +178,9 @@ export default function Home() {
       <header>
         <div className="wrap nav">
           <a className="brand" href="#top" aria-label="Talus and Arch home">
-            <span className="brand-mark"><span>T</span></span>
-            <span><span className="brand-name">TALUS &amp; ARCH</span><span className="brand-sub">STONE ATELIER</span></span>
-          </a>
+  <img src="/talus.png" alt="Talus & Arch logo" width={34} height={34} style={{ objectFit: "contain" }} />
+  <span><span className="brand-name">TALUS &amp; ARCH</span><span className="brand-sub">STONE ATELIER</span></span>
+</a>
           <button className="menu-btn" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
           <nav className={`navlinks${menuOpen ? " open" : ""}`} aria-label="Main navigation">
             <a href="#capabilities" onClick={() => setMenuOpen(false)}>Capabilities</a>
@@ -348,7 +348,7 @@ export default function Home() {
       <footer>
         <div className="wrap">
           <div className="footer-top">
-            <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><span>T</span></span><span><span className="brand-name">TALUS &amp; ARCH</span><span className="brand-sub">STONE ATELIER</span></span></a><p>Architectural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments. From material evaluation and supplier quotations to fabrication arrangements and delivery planning.</p></div>
+            <div className="footer-brand"><a className="brand" href="#top"><img src="/talus.png" alt="Talus & Arch logo" width={34} height={34} style={{ objectFit: "contain" }} /><span><span className="brand-name">TALUS &amp; ARCH</span><span className="brand-sub">STONE ATELIER</span></span></a><p>Architectural stone sourcing and procurement coordination for commercial, hospitality, architectural, and luxury residential developments. From material evaluation and supplier quotations to fabrication arrangements and delivery planning.</p></div>
             <div className="footer-col"><h4>Explore</h4><a href="#capabilities">Capabilities</a><a href="#materials">Material focus</a><a href="#process">Procurement process</a><a href="#concepts">Architectural concepts</a><a href="#qualification">Project qualification</a></div>
             <div className="footer-col"><h4>Project inquiries</h4><a href="mailto:info@talusandarch.com">info@talusandarch.com</a><p>Have a project in mind?<br />Let&apos;s review your material requirements.</p><a href="#inquiry">Submit a sourcing inquiry ↗</a></div>
           </div>
